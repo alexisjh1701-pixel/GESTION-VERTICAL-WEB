@@ -72,7 +72,9 @@ function footer() {
           <li><a href="${waLink()}" target="_blank" rel="noopener">${whatsappIcon} ${site.whatsapp.display}</a></li>
           <li>${icon('mail')} ${site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : '<span class="is-pending">Correo por confirmar</span>'}</li>
           <li>${icon('pin')} ${site.address ? esc(site.address) : site.city}</li>
+          <li>${icon('clock')} ${site.hours.map(esc).join(' · ')}</li>
         </ul>
+        <a class="claims-link" href="${site.claimsPath}"><img src="/assets/img/libro-reclamaciones.svg" alt="Libro de Reclamaciones Virtual" width="110" height="84" loading="lazy"></a>
         <a class="footer-landing" href="${site.landingPath}">¿Tu junta busca administración? ${icon('arrow-right')}</a>
       </div>
     </div>

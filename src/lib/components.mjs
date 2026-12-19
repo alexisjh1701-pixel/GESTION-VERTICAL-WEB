@@ -175,12 +175,12 @@ export const problemOptions = [
   'Otro',
 ];
 
-const field = (label, control, { full = false, optional = false } = {}) => {
+export const field = (label, control, { full = false, optional = false } = {}) => {
   const tag = control.startsWith('<div') ? 'div' : 'label';
   return `<${tag} class="field${full ? ' field--full' : ''}"><span class="field-label">${label}${optional ? ' <em>(opcional)</em>' : ''}</span>${control}</${tag}>`;
 };
 
-const select = (name, options, required = false) =>
+export const select = (name, options, required = false) =>
   `<select name="${name}"${required ? ' required' : ''}><option value="">Selecciona una opción</option>${options.map((o) => `<option>${o}</option>`).join('')}</select>`;
 
 /** Formulario que compone un mensaje y lo abre en WhatsApp (sin backend). */
@@ -219,4 +219,29 @@ export function partnersMarquee() {
   const item = (p) => `<li class="partner">${p.logo ? `<img src="${p.logo}" alt="${esc(p.name)}" loading="lazy">` : `<span class="partner-word">${esc(p.name)}</span>`}</li>`;
   const row = [...partners, ...partners, ...partners, ...partners].map(item).join('');
   return `<div class="marquee" aria-label="Aliados de Gestión Vertical"><ul class="marquee-track">${row}${row}</ul></div>`;
+}
+
+/** Formulario del Libro de Reclamaciones (se envía por WhatsApp; sin backend). */
+export function claimsForm() {
+  const f = [
+    field('Nombres', '<input name="nombres" autocomplete="given-name" required>'),
+    field('Apellidos', '<input name="apellidos" autocomplete="family-name" required>'),
+    field('Tipo de documento', '<select name="tipodoc" required><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option><option>RUC</option></select>'),
+    field('Número de documento', '<input name="documento" inputmode="numeric" required>'),
+    field('Teléfono', '<input name="telefono" type="tel" autocomplete="tel">'),
+    field('Correo electrónico', '<input name="correo" type="email" autocomplete="email" required>'),
+    field('Tipo de registro', '<select name="registro" required><option>Reclamo</option><option>Queja</option></select>', { full: true }),
+    field('Tipo de servicio', '<select name="servicio" required><option>Administración</option><option>Mantenimiento</option><option>Otro</option></select>', { full: true }),
+    field('Dirección del servicio', '<input name="direccion" required>', { full: true }),
+    field('Fecha del servicio', `<input name="fecha" type="date" value="${new Date().toISOString().slice(0, 10)}">`, { full: true }),
+    field('Detalle', '<textarea name="detalle" rows="4" required></textarea>', { full: true }),
+    field('Pedido del consumidor', '<textarea name="pedido" rows="4" required></textarea>', { full: true }),
+  ].join('');
+  return `<form class="lead-form" id="form-reclamo" data-wa-form data-wa-number="${site.whatsapp.number}" data-wa-intro="Libro de Reclamaciones Virtual — Gestión Vertical" novalidate>
+  <div class="form-grid">${f}</div>
+  <label class="consent"><input type="checkbox" name="declaracion" required> <span>Declaro que los datos consignados son veraces.</span></label>
+  <button class="btn btn--primary btn--block" type="submit">${whatsappIcon} Enviar reclamo por WhatsApp</button>
+  <p class="form-note">Al enviar se abrirá WhatsApp con tu registro listo para enviar.</p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>`;
 }

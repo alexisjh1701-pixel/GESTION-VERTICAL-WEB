@@ -25,7 +25,7 @@ ${pageHero({
         <li><div class="contact-item">${icon('mail')}<span><strong>Correo</strong>${site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : pending}</span></div></li>
         ${site.phone ? `<li><a class="contact-item" href="tel:${site.phone.replace(/\s/g, '')}">${icon('phone')}<span><strong>Teléfono</strong>${esc(site.phone)}</span></a></li>` : ''}
         <li><div class="contact-item">${icon('pin')}<span><strong>Ubicación</strong>${site.address ? esc(site.address) : site.city}</span></div></li>
-        <li><div class="contact-item">${icon('clock')}<span><strong>Horario de atención</strong>${site.hours ? esc(site.hours) : pending}</span></div></li>
+        <li><div class="contact-item">${icon('clock')}<span><strong>Horario de atención</strong>${site.hours.map(esc).join('<br>')}</span></div></li>
       </ul>
       <div class="eval-card">
         <p class="eyebrow eyebrow--light">Para juntas de propietarios</p>

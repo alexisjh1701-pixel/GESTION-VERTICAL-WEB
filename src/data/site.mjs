@@ -22,10 +22,21 @@ export const site = {
   },
 
   // PENDIENTE: completar. Si queda vacío, la web muestra "Por confirmar".
-  email: '',
-  phone: '',
-  address: '',
-  hours: '',
+  // Datos tomados de gestionvertical.com (compartidos por el cliente).
+  // PENDIENTE: confirmar la dirección (aparece como 'Av. Javier Prado Este 1234', posible dato de ejemplo).
+  email: 'comercial@gestionvertical.com',
+  phone: '+51 924 986 576',
+  address: 'Av. Javier Prado Este 1234, San Isidro, Lima',
+  hours: ['Lunes a Viernes: 9:00 AM - 6:00 PM', 'Sábados: 9:00 AM - 2:00 PM'],
+  claimsPath: '/libro-de-reclamaciones/',
+
+  // Cifras publicadas en la web actual (gestionvertical.com).
+  stats: [
+    { value: '100+', label: 'Edificios administrados' },
+    { value: '2,500+', label: 'Usuarios contentos' },
+    { value: '300+', label: 'Reseñas de usuarios' },
+    { value: '13+', label: 'Años de experiencia' },
+  ],
 
   // PENDIENTE: completar URLs. Las redes sin URL se muestran desactivadas.
   social: [

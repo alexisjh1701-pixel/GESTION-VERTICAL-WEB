@@ -681,3 +681,15 @@ a.article-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .partner-word { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.01em; color: #6f8aa3; white-space: nowrap; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } .marquee { overflow-x: auto; } }
+
+/* Cifras, misión y visión, libro de reclamaciones */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.stat strong { display: block; font-family: 'Manrope', sans-serif; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.1; color: #fff; }
+.stat span { display: block; margin-top: 6px; color: #b9cde0; font-size: 15px; }
+.mv { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.mv-card { padding: 32px; border-radius: 20px; background: var(--paper); }
+.mv-card > .icon { width: 34px; height: 34px; color: var(--blue); margin-bottom: 12px; }
+.mv .review-note { grid-column: 1 / -1; margin: 0; }
+.claims-link { display: inline-block; margin-top: 16px; }
+.claims-link img { display: block; width: 110px; height: auto; }
+@media (max-width: 800px) { .stats { grid-template-columns: repeat(2, 1fr); } .mv { grid-template-columns: 1fr; } }

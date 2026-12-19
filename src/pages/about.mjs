@@ -40,6 +40,20 @@ ${pageHero({
   </div>
 </section>
 
+<section class="section section--navy stats-band">
+  <div class="container">
+    <div class="stats">${site.stats.map((s, i) => `<div class="stat" data-reveal style="--d:${i * 70}ms"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container mv">
+    <article class="mv-card" data-reveal>${icon('compass')}<h2 class="h3">Misión</h2><p>Administrar edificios residenciales con organización, transparencia y seguimiento, acompañando a juntas y propietarios para que cada comunidad funcione mejor.</p></article>
+    <article class="mv-card" data-reveal style="--d:80ms">${icon('eye')}<h2 class="h3">Visión</h2><p>Ser una administradora de referencia en Lima, reconocida por una gestión eficaz y transparente y por hacer de la convivencia un placer.</p></article>
+    <p class="review-note"><span class="is-pending">Redacción referencial por validar con Gestión Vertical.</span></p>
+  </div>
+</section>
+
 <section class="section section--paper">
   <div class="container">
     ${sectionHead({ eyebrow: 'Historia', title: 'Nuestra trayectoria', lead: 'Los hitos de Gestión Vertical se publicarán aquí una vez validados.' })}
