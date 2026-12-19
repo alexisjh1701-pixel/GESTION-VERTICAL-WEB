@@ -5,7 +5,7 @@ import { buildings } from '../data/buildings.mjs';
 import { teamAreas, teamCount } from '../data/team.mjs';
 import { layout } from '../lib/layout.mjs';
 import { icon } from '../lib/icons.mjs';
-import { pageHero, sectionHead, btn, waBtn, ctaBand, crumbsJsonLd, img, refTag } from '../lib/components.mjs';
+import { pageHero, sectionHead, btn, waBtn, ctaBand, statsGrid, crumbsJsonLd, img, refTag } from '../lib/components.mjs';
 
 // PENDIENTE: valores corporativos a validar con Gestión Vertical.
 const values = [
@@ -42,7 +42,7 @@ ${pageHero({
 
 <section class="section section--navy stats-band">
   <div class="container">
-    <div class="stats">${site.stats.map((s, i) => `<div class="stat" data-reveal style="--d:${i * 70}ms"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}</div>
+    ${statsGrid()}
   </div>
 </section>
 

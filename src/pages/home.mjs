@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { site, waLink } from '../data/site.mjs';
 import { images } from '../data/images.mjs';
 import { services, differentiators } from '../data/services.mjs';
@@ -5,7 +6,10 @@ import { buildings } from '../data/buildings.mjs';
 import { teamAreas, teamCount } from '../data/team.mjs';
 import { layout } from '../lib/layout.mjs';
 import { icon } from '../lib/icons.mjs';
-import { img, refTag, sectionHead, serviceCard, buildingCard, avatar, partnersMarquee, btn, waBtn, ctaBand } from '../lib/components.mjs';
+import { img, refTag, sectionHead, statsGrid, howWeWork, planPicker, serviceCard, buildingCard, avatar, partnersMarquee, btn, waBtn, ctaBand } from '../lib/components.mjs';
+
+// Video de portada opcional: coloca public/assets/video/hero.mp4 (horizontal, sin audio, <8 MB) y se activa solo.
+const hasVideo = existsSync(new URL('../../public/assets/video/hero.mp4', import.meta.url));
 
 export default function home() {
   const featured = buildings.filter((b) => b.featured).slice(0, 5);
@@ -15,7 +19,11 @@ export default function home() {
 
   const body = `
 <section class="hero">
-  <div class="hero-media">${img(images.homeHero, { w: 2000, eager: true })}${refTag(images.homeHero, 'ref-tag--hero')}</div>
+  <div class="hero-media" data-parallax>
+    <div class="hero-slides">${[images.homeHero, images.landingHero, images.aboutHero].map((im, i) => `<div class="hero-slide" style="--i:${i}">${img(im, { w: 2000, eager: i === 0 })}</div>`).join('')}</div>
+    ${hasVideo ? '<video class="hero-video" src="/assets/video/hero.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>' : ''}
+    ${refTag(images.homeHero, 'ref-tag--hero')}
+  </div>
   <div class="container hero-inner">
     <p class="eyebrow eyebrow--light"><span class="dot"></span> Administración de edificios · Lima</p>
     <h1>Un edificio funciona mejor cuando <em>se gestiona bien.</em></h1>
@@ -35,6 +43,10 @@ export default function home() {
   </div>
 </section>
 
+<section class="section section--navy stats-band stats-band--home">
+  <div class="container">${statsGrid()}</div>
+</section>
+
 <section class="section">
   <div class="container intro">
     <div class="intro-media" data-reveal>${img(images.homeIntro, { w: 900, h: 1000, sizes: '(min-width: 900px) 45vw, 100vw' })}${refTag(images.homeIntro)}</div>
@@ -52,10 +64,24 @@ export default function home() {
   </div>
 </section>
 
+<section class="section">
+  <div class="container">
+    ${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'De la primera conversación al seguimiento diario', lead: 'Un camino claro para que tu junta sepa qué esperar en cada etapa.', center: true })}
+    ${howWeWork()}
+  </div>
+</section>
+
 <section class="section section--paper">
   <div class="container">
     ${sectionHead({ eyebrow: 'Servicios', title: 'Una modalidad de administración para cada edificio', lead: 'Preferente, Intermedio y Gestor: elige el nivel de acompañamiento que tu comunidad necesita.', action: btn('Ver todos los servicios', '/servicios/', 'ghost') })}
     <div class="service-grid">${services.map(serviceCard).join('')}</div>
+  </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container">
+    ${sectionHead({ eyebrow: 'Elige tu modalidad', title: '¿Qué modalidad se ajusta a tu edificio?', lead: 'Mueve el control según el tamaño de tu edificio y mira cuál te conviene.', center: true })}
+    ${planPicker()}
   </div>
 </section>
 

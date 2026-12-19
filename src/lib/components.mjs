@@ -1,6 +1,7 @@
 import { site, waLink, districts } from '../data/site.mjs';
 import { imgAttrs } from '../data/images.mjs';
 import { initials } from '../data/team.mjs';
+import { services } from '../data/services.mjs';
 import { partners } from '../data/partners.mjs';
 import { categoryName } from '../data/knowledge.mjs';
 import { icon, whatsappIcon } from './icons.mjs';
@@ -244,4 +245,31 @@ export function claimsForm() {
   <p class="form-note">Al enviar se abrirá WhatsApp con tu registro listo para enviar.</p>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>`;
+}
+
+const countAttrs = (v) => `data-count="${parseInt(v.replace(/[^0-9]/g, ''), 10)}" data-suffix="${v.replace(/[0-9,.]/g, '')}"`;
+export function statsGrid() {
+  return `<div class="stats">${site.stats.map((s, i) => `<div class="stat" data-reveal style="--d:${i * 70}ms"><strong ${countAttrs(s.value)}>${s.value}</strong><span>${s.label}</span></div>`).join('')}</div>`;
+}
+
+export function howWeWork() {
+  const steps = [
+    ['chat', 'Conversamos', 'Nos cuentas cómo funciona hoy tu edificio y qué te preocupa.'],
+    ['eye', 'Evaluamos', 'Revisamos las necesidades de la comunidad y de su junta.'],
+    ['clipboard', 'Proponemos', 'Te presentamos una propuesta a la medida de tu edificio.'],
+    ['refresh', 'Acompañamos', 'Gestionamos y damos seguimiento hasta el cierre de cada tema.'],
+  ];
+  return `<ol class="flow">${steps.map(([ic, t, d], i) => `<li class="flow-step" data-reveal="up" style="--d:${i * 140}ms"><span class="flow-num">${icon(ic)}</span><small>Paso ${i + 1}</small><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
+}
+
+export function planPicker() {
+  const plans = services.map((s) => `<div class="pick-plan" data-plan="${s.name}"><strong>${s.name}</strong><span>${s.audience}</span><ul>${s.includes.slice(0, 3).map((x) => `<li>${icon('check')} ${x}</li>`).join('')}</ul></div>`).join('');
+  return `<div class="picker" data-picker data-wa="${site.whatsapp.number}">
+  <div class="picker-ctrl"><label for="pick-range">¿Cuántos departamentos tiene tu edificio?</label>
+    <div class="picker-value"><output data-pick-out>40</output><span>departamentos</span></div>
+    <input id="pick-range" type="range" min="10" max="200" step="5" value="40">
+    <p class="picker-note">Orientativo: la modalidad final se define junto a tu junta.</p></div>
+  <div class="picker-plans">${plans}</div>
+  <a class="btn btn--primary" data-pick-cta href="#" target="_blank" rel="noopener">${whatsappIcon} Consultar esta modalidad</a>
+</div>`;
 }

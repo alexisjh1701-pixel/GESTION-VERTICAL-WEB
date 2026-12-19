@@ -33,6 +33,55 @@
     items.forEach((el) => el.classList.add('is-visible'));
   }
 
+  // Barra de progreso, parallax del hero y línea del recorrido
+  const bar = document.createElement('div'); bar.className = 'scroll-progress'; document.body.prepend(bar);
+  const par = document.querySelector('[data-parallax]');
+  const flow = document.querySelector('.flow');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onScrollFx = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+    if (par && !reduce && scrollY < innerHeight) par.style.transform = 'translateY(' + scrollY * 0.18 + 'px)';
+    if (flow) {
+      const r = flow.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height + innerHeight * 0.2)));
+      flow.style.setProperty('--p', (p * 100).toFixed(0) + '%');
+    }
+  };
+  addEventListener('scroll', onScrollFx, { passive: true }); onScrollFx();
+
+  // Contadores animados
+  const counters = document.querySelectorAll('[data-count]');
+  const run = (el) => {
+    const end = Number(el.dataset.count), suf = el.dataset.suffix || '';
+    if (reduce) return;
+    const t0 = performance.now(), dur = 1600;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = v.toLocaleString('en-US') + suf;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const co = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), { threshold: 0.6 });
+    counters.forEach((c) => co.observe(c));
+  }
+
+  // Selector de modalidad según n.º de departamentos
+  document.querySelectorAll('[data-picker]').forEach((p) => {
+    const range = p.querySelector('input[type=range]'), out = p.querySelector('[data-pick-out]'), cta = p.querySelector('[data-pick-cta]');
+    const upd = () => {
+      const n = Number(range.value);
+      const plan = n < 30 ? 'Preferente' : n < 80 ? 'Intermedio' : 'Gestor';
+      out.textContent = n >= 200 ? '200+' : n;
+      p.querySelectorAll('.pick-plan').forEach((el) => el.classList.toggle('is-active', el.dataset.plan === plan));
+      const msg = 'Hola, mi edificio tiene ' + out.textContent + ' departamentos y me interesa la modalidad ' + plan + '.';
+      cta.href = 'https://wa.me/' + p.dataset.wa + '?text=' + encodeURIComponent(msg);
+    };
+    range.addEventListener('input', upd); upd();
+  });
+
   // Filtro de categorías (Conocimiento)
   const filter = document.querySelector('[data-filter]');
   if (filter) {
