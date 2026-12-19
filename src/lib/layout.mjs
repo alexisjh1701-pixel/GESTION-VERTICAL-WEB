@@ -111,6 +111,8 @@ function orgJsonLd() {
  * Plantilla base de todas las páginas.
  * title: título SEO sin marca · description: meta description · path: ruta canónica
  */
+const BUILD_ID = Date.now().toString(36);
+
 export function layout({ path, title, description, body, landing = false, ogImage, jsonld = [], noindex = false, bodyClass = '' }) {
   const fullTitle = path === '/' ? `${site.name} | ${title}` : `${title} | ${site.name}`;
   const canonical = site.siteUrl ? `${site.siteUrl}${path}` : null;
@@ -138,7 +140,7 @@ ${og ? `<meta property="og:image" content="${og}">` : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=${BUILD_ID}">
 ${orgJsonLd()}
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 <script>document.documentElement.classList.add('js')</script>
@@ -151,7 +153,7 @@ ${body}
 </main>
 ${footer()}
 ${waFloat()}
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=${BUILD_ID}" defer></script>
 </body>
 </html>`;
 }
