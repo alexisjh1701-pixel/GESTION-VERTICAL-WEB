@@ -1,0 +1,6 @@
+dist/
+.claude/
+_beta-original/
+fotos-equipo-originales/
+node_modules/
+*.log
