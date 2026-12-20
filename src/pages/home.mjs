@@ -1,13 +1,13 @@
 import { existsSync } from 'node:fs';
 import { site, waLink } from '../data/site.mjs';
 import { images } from '../data/images.mjs';
-import { services, differentiators } from '../data/services.mjs';
+import { services } from '../data/services.mjs';
 import { buildings } from '../data/buildings.mjs';
 import { teamAreas, teamCount } from '../data/team.mjs';
 import { layout } from '../lib/layout.mjs';
 import { buildingModel } from '../lib/model3d.mjs';
 import { icon } from '../lib/icons.mjs';
-import { img, refTag, sectionHead, statsGrid, howWeWork, planPicker, serviceCard, buildingCard, avatar, partnersMarquee, btn, waBtn, ctaBand } from '../lib/components.mjs';
+import { img, refTag, sectionHead, statsGrid, planPicker, serviceCard, buildingCard, avatar, partnersMarquee, btn, waBtn, ctaBand } from '../lib/components.mjs';
 
 // Video de portada opcional: coloca public/assets/video/hero.mp4 (horizontal, sin audio, <8 MB) y se activa solo.
 const hasVideo = existsSync(new URL('../../public/assets/video/hero.mp4', import.meta.url));
@@ -44,6 +44,8 @@ export default function home() {
   </div>
 </section>
 
+${buildingModel()}
+
 <section id="contenido-inicio" class="section section--navy stats-band stats-band--home">
   <div class="container">${statsGrid()}</div>
 </section>
@@ -64,15 +66,6 @@ export default function home() {
     </div>
   </div>
 </section>
-
-<section class="section">
-  <div class="container">
-    ${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'De la primera conversación al seguimiento diario', lead: 'Un camino claro para que tu junta sepa qué esperar en cada etapa.', center: true })}
-    ${howWeWork()}
-  </div>
-</section>
-
-${buildingModel()}
 
 <section class="section section--paper">
   <div class="container">
@@ -121,15 +114,6 @@ ${buildingModel()}
         <div class="avatar-stack">${preview.map((p) => avatar(p, 'avatar--sm')).join('')}<span class="avatar-more">${teamCount} personas</span></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section section--paper">
-  <div class="container">
-    ${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'Lo que hace distinta nuestra forma de gestionar', center: true })}
-    <div class="diff-grid">${differentiators
-      .map((d, i) => `<div class="diff-item" data-reveal style="--d:${i * 70}ms"><span class="diff-icon">${icon(d.icon)}</span><h3>${d.title}</h3><p>${d.text}</p></div>`)
-      .join('')}</div>
   </div>
 </section>
 

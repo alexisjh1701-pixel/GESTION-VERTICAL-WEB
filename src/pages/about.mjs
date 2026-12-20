@@ -5,7 +5,7 @@ import { buildings } from '../data/buildings.mjs';
 import { teamAreas, teamCount } from '../data/team.mjs';
 import { layout } from '../lib/layout.mjs';
 import { icon } from '../lib/icons.mjs';
-import { pageHero, sectionHead, btn, waBtn, ctaBand, statsGrid, crumbsJsonLd, img, refTag } from '../lib/components.mjs';
+import { pageHero, sectionHead, btn, waBtn, ctaBand, statsGrid, howWeWork, crumbsJsonLd, img, refTag } from '../lib/components.mjs';
 
 // PENDIENTE: valores corporativos a validar con Gestión Vertical.
 const values = [
@@ -83,6 +83,13 @@ ${pageHero({
   <div class="container">
     ${sectionHead({ eyebrow: 'Valores', title: 'Lo que guía nuestro trabajo', light: true })}
     <div class="values">${values.map((v, i) => `<div class="value" data-reveal style="--d:${i * 60}ms">${icon(v.icon)}<h3>${v.title}</h3><p>${v.text}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    ${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'De la primera conversación al seguimiento diario', lead: 'Un camino claro para que tu junta sepa qué esperar en cada etapa.', center: true })}
+    ${howWeWork()}
   </div>
 </section>
 
