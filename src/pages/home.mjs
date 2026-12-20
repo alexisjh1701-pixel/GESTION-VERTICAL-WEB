@@ -44,12 +44,6 @@ export default function home() {
   </div>
 </section>
 
-${buildingModel()}
-
-<section id="contenido-inicio" class="section section--navy stats-band stats-band--home">
-  <div class="container">${statsGrid()}</div>
-</section>
-
 <section class="section">
   <div class="container intro">
     <div class="intro-media" data-reveal>${img(images.homeIntro, { w: 900, h: 1000, sizes: '(min-width: 900px) 45vw, 100vw' })}${refTag(images.homeIntro)}</div>
@@ -66,6 +60,12 @@ ${buildingModel()}
     </div>
   </div>
 </section>
+
+<section id="contenido-inicio" class="section section--navy stats-band stats-band--home">
+  <div class="container">${statsGrid()}</div>
+</section>
+
+${buildingModel()}
 
 <section class="section section--paper">
   <div class="container">
