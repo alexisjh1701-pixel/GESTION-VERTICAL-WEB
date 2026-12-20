@@ -971,3 +971,19 @@ h1 em, h2 .text-blue, .quote em, .section-head em { font-family: var(--font-seri
 .scene.has-focus .bx { opacity: .4; }
 .area-photo { width: min(250px, 44%); }
 @media (max-width: 900px) { .area-photo { position: absolute; left: 4px; right: 4px; bottom: 34px; top: auto; width: auto; display: flex; } .area-photo img { width: 40%; aspect-ratio: 4 / 3; } .area-photo div { padding: 8px 12px; align-self: center; } }
+
+/* Selector horizontal bajo los 3 servicios */
+.picker--inline { display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; max-width: none; margin: 34px 0 0 !important; padding: 22px 0 0; border-top: 1px solid var(--line); }
+.picker--inline .picker-ctrl { flex: 1; min-width: 0; }
+.picker--inline .picker-row { display: flex; align-items: center; gap: 28px; margin: 6px 0 0; }
+.picker--inline .picker-value { margin: 0; flex: none; }
+.picker--inline .picker-value output { font-size: clamp(36px, 5vw, 52px); }
+.picker--inline input[type=range] { flex: 1; min-width: 0; }
+.picker--inline .btn { flex: none; justify-self: auto; }
+.service-card--photo[data-plan] .service-card-media { outline: 3px solid transparent; outline-offset: 5px; transition: outline-color .4s, opacity .4s, filter .4s; }
+.service-grid:has(.is-active) .service-card--photo:not(.is-active) { opacity: .45; filter: saturate(.5); }
+.service-card--photo { transition: opacity .4s, filter .4s; }
+.service-card--photo.is-active .service-card-media { outline-color: var(--blue); }
+.service-card--photo.is-active h3 { color: var(--blue); }
+@media (max-width: 800px) { .picker--inline { flex-direction: column; align-items: stretch; } .picker--inline .picker-row { flex-direction: column; align-items: stretch; gap: 8px; } .picker--inline .btn { justify-self: stretch; } }
+.picker--inline { border-radius: 0 !important; background: transparent !important; }

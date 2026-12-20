@@ -71,12 +71,6 @@ ${buildingModel()}
   <div class="container">
     ${sectionHead({ eyebrow: 'Servicios', title: 'Una modalidad de administración para cada edificio', lead: 'Preferente, Intermedio y Gestor: elige el nivel de acompañamiento que tu comunidad necesita.', action: btn('Ver todos los servicios', '/servicios/', 'ghost') })}
     <div class="service-grid">${services.map(serviceCard).join('')}</div>
-  </div>
-</section>
-
-<section class="section section--mist">
-  <div class="container">
-    ${sectionHead({ eyebrow: 'Elige tu modalidad', title: '¿Qué modalidad se ajusta a tu edificio?', lead: 'Mueve el control según el tamaño de tu edificio y mira cuál te conviene.', center: true })}
     ${planPicker()}
   </div>
 </section>

@@ -75,7 +75,7 @@
       const n = Number(range.value);
       const plan = n < 30 ? 'Preferente' : n < 80 ? 'Intermedio' : 'Gestor';
       out.textContent = n >= 200 ? '200+' : n;
-      p.querySelectorAll('.pick-plan, .picker-bar span').forEach((el) => el.classList.toggle('is-active', el.dataset.plan === plan));
+      (p.closest('section') || p).querySelectorAll('[data-plan]').forEach((el) => el.classList.toggle('is-active', el.dataset.plan === plan));
       const msg = 'Hola, mi edificio tiene ' + out.textContent + ' departamentos y me interesa la modalidad ' + plan + '.';
       cta.href = 'https://wa.me/' + p.dataset.wa + '?text=' + encodeURIComponent(msg);
     };

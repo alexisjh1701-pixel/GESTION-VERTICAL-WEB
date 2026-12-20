@@ -77,7 +77,7 @@ export const waBtn = (label = 'Escríbenos por WhatsApp', message, variant = 'wa
   `<a class="btn btn--${variant}" href="${waLink(message)}" target="_blank" rel="noopener">${whatsappIcon} ${label}</a>`;
 
 export function serviceCard(s, i) {
-  return `<a class="service-card service-card--photo" href="/servicios/#${s.slug}" data-reveal style="--d:${i * 60}ms">
+  return `<a class="service-card service-card--photo" data-plan="${s.name}" href="/servicios/#${s.slug}" data-reveal style="--d:${i * 60}ms">
   <div class="service-card-media">${img(s.photo, { w: 640, h: 400, sizes: '(min-width: 1024px) 30vw, 100vw' })}${refTag(s.photo)}</div>
   <span class="service-card-icon">${icon(s.icon)}</span>
   <h3>${s.name}</h3>
@@ -263,14 +263,13 @@ export function howWeWork() {
 }
 
 export function planPicker() {
-  const plans = services.map((s) => `<div class="pick-plan" data-plan="${s.name}"><strong>${s.name}</strong><span>${s.audience}</span><ul>${s.includes.slice(0, 3).map((x) => `<li>${icon('check')} ${x}</li>`).join('')}</ul></div>`).join('');
-  return `<div class="picker" data-picker data-wa="${site.whatsapp.number}">
+  return `<div class="picker picker--inline" data-picker data-wa="${site.whatsapp.number}">
   <div class="picker-ctrl"><label for="pick-range">¿Cuántos departamentos tiene tu edificio?</label>
-    <div class="picker-value"><output data-pick-out>40</output><span>departamentos</span></div>
-    <input id="pick-range" type="range" min="10" max="200" step="5" value="40">
+    <div class="picker-row">
+      <div class="picker-value"><output data-pick-out>40</output><span>departamentos</span></div>
+      <input id="pick-range" type="range" min="10" max="200" step="5" value="40">
+    </div>
     <p class="picker-note">Orientativo: la modalidad final se define junto a tu junta.</p></div>
-  <div class="picker-bar" aria-hidden="true">${services.map((s) => `<span data-plan="${s.name}">${s.name}</span>`).join('')}</div>
-  <div class="picker-plans">${plans}</div>
   <a class="btn btn--primary" data-pick-cta href="#" target="_blank" rel="noopener">${whatsappIcon} Consultar esta modalidad</a>
 </div>`;
 }
