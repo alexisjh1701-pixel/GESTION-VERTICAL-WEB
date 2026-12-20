@@ -33,8 +33,6 @@ export default function home() {
       ${btn('Conocer nuestros servicios', '/servicios/', 'outline-light', { iconName: null })}
     </div>
   </div>
-  <ul class="hero-pins" aria-hidden="true">${[['Seguimiento', 68, 14], ['Organización', 80, 32], ['Cercanía', 70, 52], ['Transparencia', 82, 68]].map(([t, x, y], i) => `<li style="--x:${x}%;--y:${y}%;--d:${i * 0.5}s"><i></i><span>${t}</span></li>`).join('')}</ul>
-  <a class="hero-cue" href="#contenido-inicio" aria-label="Seguir bajando"><span></span>Sigue bajando</a>
   <div class="hero-strip">
     <div class="container hero-strip-inner">
       <span>${icon('refresh')} Seguimiento</span>

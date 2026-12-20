@@ -824,3 +824,51 @@ h1 em, h2 .text-blue, .quote em, .section-head em { font-family: var(--font-seri
 .picker-bar span { flex: 1; text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--muted); transition: all .4s var(--ease); }
 .picker-bar span.is-active { background: var(--navy); color: #fff; box-shadow: 0 10px 22px -10px rgba(11, 34, 54, .7); }
 @media (min-width: 901px) { .hero-strip { display: none; } .hero-cue { bottom: 36px; } .hero::after { bottom: 34px; } }
+
+/* ═══ Pase "menos cajas": diseño plano, líneas finas y aire ═══ */
+/* Portada a sangre, sin marco ni pines */
+.hero { padding: 0; background: var(--navy); }
+.hero-media { inset: 0; border-radius: 0; }
+.hero::before, .hero::after, .hero-pins, .hero-cue { display: none !important; }
+.hero-strip { display: block !important; border-radius: 0; }
+.hero-inner { padding-inline: 0; }
+@media (max-width: 900px) { .hero-strip { display: none !important; } }
+
+/* Servicios sin tarjeta: foto en arco + texto sobre el fondo */
+.service-grid { gap: 40px; }
+.service-card.service-card--photo { background: transparent; border: 0; box-shadow: none; padding: 0; transform: none; grid-column: span 2; }
+.service-card--photo > :not(.service-card-media) { margin-left: 0; margin-right: 0; }
+.service-card--photo .service-card-icon { display: none; }
+.service-card--photo .service-card-media { margin-bottom: 8px; }
+.service-card--photo .service-card-media img { transition: transform .8s var(--ease); }
+.service-card--photo:hover .service-card-media img { transform: scale(1.06); }
+.service-card.service-card--photo:hover { background: transparent; box-shadow: none; transform: none; }
+.service-card.service-card--photo:hover h3 { color: var(--ink); }
+.service-card.service-card--photo:hover p { color: var(--text); }
+.service-card.service-card--photo:hover .link-arrow { color: var(--blue); }
+.service-card--photo h3 { font-size: 1.5rem; }
+.section--paper .service-card.service-card--photo { box-shadow: none; }
+
+/* Selector abierto, en dos columnas, sin caja */
+.picker { background: transparent; box-shadow: none; padding: 0; max-width: 1060px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ctrl bar" "ctrl plans" "ctrl cta"; gap: 22px 64px; align-items: start; }
+.picker-ctrl { grid-area: ctrl; } .picker-bar { grid-area: bar; } .picker-plans { grid-area: plans; display: block; } .picker > .btn { grid-area: cta; }
+.picker-bar { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0; }
+.picker-bar span { border-radius: 0; background: none !important; color: var(--muted); box-shadow: none !important; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.picker-bar span.is-active { color: var(--ink); border-bottom-color: var(--blue); }
+.pick-plan { display: none; }
+.pick-plan.is-active { display: block; border: 0; background: none; padding: 0; transform: none; box-shadow: none; }
+.pick-plan strong { font-size: 1.6rem; }
+@media (max-width: 800px) { .picker { grid-template-columns: 1fr; grid-template-areas: "ctrl" "bar" "plans" "cta"; gap: 22px; } }
+
+/* Tarjetas → bloques planos con línea superior */
+.building-card, .person-card, .mv-card, .timeline-item, .article-card, .problem-card, .lp-service, .diff-item, .section--paper .building-card, .section--paper .person-card, .section--paper .timeline-item, .section--paper .article-card:not(.article-card--soon), .section--paper .problem-card, .section--paper .lp-service {
+  background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+.building-card:hover, .person-card:hover, .mv-card:hover, .diff-item:hover, .article-card:hover { transform: none; box-shadow: none; }
+.building-card-media, .person-card-media { border-radius: 18px; overflow: hidden; margin-top: 18px; }
+.building-card-body, .person-card-body { padding-left: 0; padding-right: 0; }
+.mv-card { padding: 28px 0 0; }
+.timeline-item { padding: 24px 0 0; }
+.intro-media, .philosophy-media, .service-block--plan .service-block-media { box-shadow: none; }
+.section--paper, .section--mist { background: #f4f8fb; }
+.section--paper .form-card, .form-card { box-shadow: none; border: 1px solid var(--line); }
