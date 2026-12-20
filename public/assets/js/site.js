@@ -82,6 +82,53 @@
     range.addEventListener('input', upd); upd();
   });
 
+  // Maqueta 3D: rotación por scroll + arrastre, apertura del podio y enfoque por área
+  document.querySelectorAll('[data-model]').forEach((sec) => {
+    const scene = sec.querySelector('[data-scene]'), stage = sec.querySelector('[data-stage]');
+    const info = sec.querySelector('[data-area-info]');
+    const names = {}; sec.querySelectorAll('[data-area-btn]').forEach((b) => { names[b.dataset.areaBtn] = b.textContent.replace(/^\d+/, ''); });
+    const text = {
+      terraza: 'Espacio en lo alto de las torres para reuniones y descanso.', piscina: 'Control de uso, limpieza y mantenimiento del equipo.',
+      parrillas: 'Reservas ordenadas y cuidado de la zona de parrillas.', patios: 'Mantenimiento de las áreas verdes y espacios abiertos.',
+      juegos: 'Un espacio seguro para los niños del edificio.', sum: 'Sala de uso múltiple: asambleas, reuniones y eventos.',
+      gimnasio: 'Mantenimiento de equipos y control de horarios.', 'sala-ninos': 'Ambiente interior para los más pequeños.',
+    };
+    const interior = ['sum', 'gimnasio', 'sala-ninos'];
+    let drag = 0, p = 0, focus = null, auto = 0, down = null;
+    const render = () => {
+      const open = focus ? (interior.includes(focus) ? 1 : 0) : Math.min(1, Math.max(0, (p - 0.35) / 0.3));
+      const inside = focus && interior.includes(focus);
+      const ry = (inside ? -14 : -40 + p * 80) + drag + auto;
+      const rx = inside ? -34 : -24 + p * 6;
+      const s = Math.min(1, stage.clientWidth / 720) * (innerWidth < 900 ? 1.05 : 1);
+      scene.style.setProperty('--ry', ry + 'deg'); scene.style.setProperty('--rx', rx + 'deg'); scene.style.setProperty('--s', s.toFixed(3));
+      scene.style.setProperty('--shell', (1 - open * 0.96).toFixed(2));
+    };
+    const onScroll = () => {
+      const r = sec.getBoundingClientRect();
+      p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      render();
+    };
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+    stage.addEventListener('pointerdown', (e) => { down = { x: e.clientX, d: drag }; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', (e) => { if (down) { drag = down.d + (e.clientX - down.x) * 0.35; render(); } });
+    const up = () => { down = null; };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    const setFocus = (id) => {
+      focus = focus === id ? null : id;
+      scene.classList.add('is-anim'); setTimeout(() => scene.classList.remove('is-anim'), 800);
+      scene.classList.toggle('has-focus', Boolean(focus));
+      scene.classList.toggle('focus-in', Boolean(focus) && interior.includes(focus));
+      scene.querySelectorAll('.bx').forEach((b) => b.classList.toggle('is-hot', Boolean(focus) && b.dataset.area === focus));
+      sec.querySelectorAll('[data-area-btn]').forEach((b) => b.classList.toggle('is-on', b.dataset.areaBtn === focus));
+      scene.querySelectorAll('[data-pin]').forEach((b) => b.classList.toggle('is-on', b.dataset.pin === focus));
+      info.innerHTML = focus ? '<strong>' + names[focus].trim() + '</strong><span>' + text[focus] + '</span>' : '<strong>Toca un área</strong><span>Descubre qué espacios acompañamos en la gestión diaria.</span>';
+      render();
+    };
+    sec.querySelectorAll('[data-area-btn]').forEach((b) => b.addEventListener('click', () => setFocus(b.dataset.areaBtn)));
+    scene.querySelectorAll('[data-pin]').forEach((b) => b.addEventListener('click', () => setFocus(b.dataset.pin)));
+  });
+
   // Filtro de categorías (Conocimiento)
   const filter = document.querySelector('[data-filter]');
   if (filter) {

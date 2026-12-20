@@ -5,6 +5,7 @@ import { services, differentiators } from '../data/services.mjs';
 import { buildings } from '../data/buildings.mjs';
 import { teamAreas, teamCount } from '../data/team.mjs';
 import { layout } from '../lib/layout.mjs';
+import { buildingModel } from '../lib/model3d.mjs';
 import { icon } from '../lib/icons.mjs';
 import { img, refTag, sectionHead, statsGrid, howWeWork, planPicker, serviceCard, buildingCard, avatar, partnersMarquee, btn, waBtn, ctaBand } from '../lib/components.mjs';
 
@@ -70,6 +71,8 @@ export default function home() {
     ${howWeWork()}
   </div>
 </section>
+
+${buildingModel()}
 
 <section class="section section--paper">
   <div class="container">

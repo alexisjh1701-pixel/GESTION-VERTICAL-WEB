@@ -217,7 +217,7 @@ export function leadForm({ variant = 'landing', id = 'form' } = {}) {
 }
 
 export function partnersMarquee() {
-  const item = (p) => `<li class="partner">${p.logo ? `<img src="${p.logo}" alt="${esc(p.name)}" loading="lazy">` : `<span class="partner-word">${esc(p.name)}</span>`}</li>`;
+  const item = (p) => `<li class="partner">${p.logo ? `<img src="${p.logo}" alt="${esc(p.name)}" loading="lazy" class="${p.crop ? 'is-crop' : ''}">` : `<span class="partner-word">${esc(p.name)}</span>`}</li>`;
   const row = [...partners, ...partners, ...partners, ...partners].map(item).join('');
   return `<div class="marquee" aria-label="Aliados de Gestión Vertical"><ul class="marquee-track">${row}${row}</ul></div>`;
 }

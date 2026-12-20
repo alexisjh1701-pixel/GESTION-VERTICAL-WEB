@@ -831,7 +831,7 @@ h1 em, h2 .text-blue, .quote em, .section-head em { font-family: var(--font-seri
 .hero-media { inset: 0; border-radius: 0; }
 .hero::before, .hero::after, .hero-pins, .hero-cue { display: none !important; }
 .hero-strip { display: block !important; border-radius: 0; }
-.hero-inner { padding-inline: 0; }
+
 @media (max-width: 900px) { .hero-strip { display: none !important; } }
 
 /* Servicios sin tarjeta: foto en arco + texto sobre el fondo */
@@ -872,3 +872,88 @@ h1 em, h2 .text-blue, .quote em, .section-head em { font-family: var(--font-seri
 .intro-media, .philosophy-media, .service-block--plan .service-block-media { box-shadow: none; }
 .section--paper, .section--mist { background: #f4f8fb; }
 .section--paper .form-card, .form-card { box-shadow: none; border: 1px solid var(--line); }
+
+/* Logos de aliados en gris */
+.partner img { height: 52px; width: auto; filter: grayscale(1) contrast(1.05); opacity: .6; mix-blend-mode: multiply; transition: opacity .3s, filter .3s; max-height: none; }
+.partner img.is-crop { width: 230px; height: 72px; object-fit: cover; }
+.partner:hover img { opacity: 1; filter: none; }
+.partner { min-width: 280px; }
+
+/* ═══ Maqueta 3D del edificio ═══ */
+.model { position: relative; height: 260vh; background: radial-gradient(120% 80% at 70% 30%, #12365a 0%, #0b2236 55%, #07151f 100%); color: #c9d6df; }
+.model-sticky { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 70px 0 30px; }
+.model-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; }
+.model h2 { color: #fff; } .model h2 em { color: var(--sky); }
+.model-lead { margin: 14px 0 20px; max-width: 460px; }
+.area-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.area-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: transparent; color: #dbe6ee; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .25s; text-align: left; }
+.area-btn b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .12); font-size: 12px; flex: none; }
+.area-btn:hover { border-color: var(--sky); }
+.area-btn.is-on { background: #fff; color: var(--ink); border-color: #fff; }
+.area-btn.is-on b { background: var(--blue); color: #fff; }
+.area-info { min-height: 64px; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .15); }
+.area-info strong { display: block; color: #fff; font-family: var(--font-head); font-size: 1.15rem; }
+.area-info span { font-size: 14.5px; }
+.model-note { display: flex; gap: 8px; font-size: 12.5px; margin-top: 14px; color: #8fa6b8; }
+.model-note .icon { width: 16px; height: 16px; flex: none; }
+
+.model-stage { position: relative; height: min(70vh, 640px); perspective: 2000px; cursor: grab; touch-action: pan-y; user-select: none; }
+.model-stage:active { cursor: grabbing; }
+.scene { position: absolute; left: 50%; top: 74%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--s, 1)) rotateX(var(--rx, -22deg)) rotateY(var(--ry, -35deg)); transform-origin: 0 -170px 0; }
+.bx { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: opacity .4s; }
+.fc { position: absolute; left: 50%; top: 50%; display: block; backface-visibility: hidden; transition: background .3s, opacity .3s, filter .3s; }
+.ground .fc { background: #0f2a42; } .ground .fc-t { background: radial-gradient(circle at 50% 50%, #1a4166, #0d2438 70%); }
+.podium .fc { background: #dfe6ec; } .podium .fc-t { background: #c9d4dd; } .podium .fc-r, .podium .fc-l { background: #cfd9e2; }
+.podium-front { position: absolute; left: 50%; top: 50%; background: repeating-linear-gradient(90deg, rgba(120, 170, 210, .55) 0 56px, rgba(230, 238, 244, .9) 56px 62px); border: 1px solid rgba(255, 255, 255, .5); opacity: var(--shell, 1); transition: opacity .2s; backface-visibility: hidden; }
+.room .fc { background: #b9c7d4; } .room .fc-t { background: transparent; } .room .fc-u { background: #8da1b3; }
+.room-sum .fc-b { background: #e8c9a0; } .room-gym .fc-b { background: #a9c9dd; } .room-kids .fc-b { background: #f0c27a; }
+.room .fc-l, .room .fc-r { background: #cdd8e2; }
+.tower .fc { background-color: #2b4258; background-image: radial-gradient(circle, #ffd58a 0 3px, transparent 4px), repeating-linear-gradient(90deg, #e6ecf1 0 8px, transparent 8px 22px), repeating-linear-gradient(0deg, #e6ecf1 0 7px, transparent 7px 18px); background-size: 66px 54px, auto, auto; background-position: 8px 6px, 0 0, 0 0; }
+.tower .fc-t, .tower .fc-u { background: #d5dde4; }
+.tower .fc-r, .tower .fc-l { filter: brightness(.82); }
+.pergola .fc { background: #8a6a4b; } .post .fc { background: #8a6a4b; }
+.pool .fc { background: #2ea3d8; } .pool .fc-t { background: repeating-linear-gradient(115deg, #4fc0ee 0 14px, #2ea3d8 14px 28px); animation: water 3s linear infinite; background-size: 56px 56px; }
+@keyframes water { to { background-position: 56px 0; } }
+.grill .fc { background: #3b3b3f; } .grill .fc-t { background: #e8793a; }
+.deck-wood .fc { background: #b98a5b; }
+.garden .fc { background: #5f9a4a; } .garden .fc-t { background: #6aae52; }
+.tree .fc { background: #3f7a3a; } .tree .fc-t { background: #4f9248; }
+.play .fc { background: #e4572e; } .play .fc-t { background: #e4572e; }
+.toy-a .fc { background: #2e86de; } .toy-b .fc { background: #f4b400; }
+
+/* Enfoque por área */
+.scene.has-focus .bx { opacity: .28; }
+.scene.has-focus .bx.is-hot { opacity: 1; }
+.scene.has-focus .bx.is-hot .fc { filter: brightness(1.25) saturate(1.2); }
+.scene.has-focus .bx.is-hot.pergola .fc, .scene.has-focus .bx.is-hot.post .fc { background: #f2b66d; }
+.scene.has-focus .bx.podium, .scene.has-focus .bx.ground { opacity: .85; }
+
+/* Marcadores que siempre miran al frente */
+.pin3d { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; transform-style: preserve-3d; transform: translate3d(var(--x), var(--y), var(--z)) rotateY(calc(var(--ry, -35deg) * -1)) rotateX(calc(var(--rx, -22deg) * -1)); cursor: pointer; }
+.pin3d span { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--navy); font: 800 12px var(--font-head); box-shadow: 0 0 0 4px rgba(255, 255, 255, .25), 0 6px 14px rgba(0, 0, 0, .4); transition: all .25s; }
+.pin3d.is-on span { background: var(--blue); color: #fff; transform: scale(1.25); }
+.stage-hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8fa6b8; display: flex; align-items: center; gap: 10px; }
+.stage-hint span { width: 34px; height: 1px; background: #8fa6b8; }
+
+@media (max-width: 900px) {
+  .model { height: 220vh; }
+  .model-sticky { padding-top: 76px; align-items: flex-start; }
+  .model-grid { grid-template-columns: 1fr; gap: 6px; }
+  .model-stage { height: 46vh; order: -1; }
+  .scene { top: 78%; }
+  .model-copy .model-lead { display: none; }
+  .model h2 { font-size: 1.6rem; }
+  .area-list { grid-template-columns: 1fr 1fr; gap: 6px; } .area-btn { padding: 6px 10px; font-size: 13px; }
+  .model-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pool .fc-t { animation: none; } }
+.room .fc { backface-visibility: visible; }
+.room .fc-l, .room .fc-r, .room .fc-b { opacity: .96; }
+.scene.focus-in .podium .fc-t { opacity: .06; }
+.scene.focus-in .podium .fc-r, .scene.focus-in .podium .fc-l, .scene.focus-in .podium .fc-b { opacity: .25; }
+.scene.focus-in .bx.room:not(.is-hot) { opacity: .5; }
+.scene.focus-in .bx.is-hot .fc-b { filter: brightness(1.15); }
+.scene.is-anim { transition: transform .7s var(--ease); }
+.room-sum .fc-u { background: #d9ae7a; } .room-gym .fc-u { background: #6fb1dc; } .room-kids .fc-u { background: #f0b45a; }
+.room .fc-l, .room .fc-r, .room .fc-b { background: #f3f6f9; }
+.scene.has-focus.focus-in .bx.podium { opacity: .55; }

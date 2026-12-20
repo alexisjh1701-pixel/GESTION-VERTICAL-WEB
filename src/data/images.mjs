@@ -39,18 +39,18 @@ export const images = {
     referential: true,
   },
   planPreferente: {
-    src: unsplash('1577587230708-187fdbef4d91'),
-    alt: 'Acantilados de Miraflores con edificios residenciales junto al mar',
+    src: '/assets/img/servicios/preferente.webp',
+    alt: 'Edificio residencial de departamentos de 10 pisos con terrazas y jardines',
     referential: true,
   },
   planIntermedio: {
-    src: unsplash('1730063527029-74df8363fd76'),
-    alt: 'Edificios residenciales y parques en Lima',
+    src: '/assets/img/servicios/intermedio.webp',
+    alt: 'Torre residencial alta de departamentos con balcones en Lima',
     referential: true,
   },
   planGestor: {
-    src: unsplash('1531968455001-5c5272a41129'),
-    alt: 'Edificios residenciales sobre la Costa Verde de Lima',
+    src: '/assets/img/servicios/gestor.webp',
+    alt: 'Edificio residencial de gran altura con varias torres',
     referential: true,
   },
   electrical: {
