@@ -957,3 +957,17 @@ h1 em, h2 .text-blue, .quote em, .section-head em { font-family: var(--font-seri
 .room-sum .fc-u { background: #d9ae7a; } .room-gym .fc-u { background: #6fb1dc; } .room-kids .fc-u { background: #f0b45a; }
 .room .fc-l, .room .fc-r, .room .fc-b { background: #f3f6f9; }
 .scene.has-focus.focus-in .bx.podium { opacity: .55; }
+
+/* Ventana flotante con foto del área */
+.area-photo { position: absolute; z-index: 5; right: 0; top: 0; width: min(280px, 46%); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .6); transform: translateY(12px) scale(.96); opacity: 0; transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.area-photo.is-open { opacity: 1; transform: none; }
+.area-photo[hidden] { display: none; }
+.area-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.area-photo div { padding: 10px 14px 12px; }
+.area-photo strong { display: block; color: var(--ink); font-family: var(--font-head); font-size: 1rem; }
+.area-photo small { color: var(--muted); font-size: 12px; }
+.area-photo-close { position: absolute; z-index: 2; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(11, 34, 54, .75); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+@media (max-width: 900px) { .area-photo { position: fixed; left: 12px; right: 12px; bottom: 86px; top: auto; width: auto; display: flex; } .area-photo img { width: 42%; aspect-ratio: 1; } .area-photo div { align-self: center; } }
+.scene.has-focus .bx { opacity: .4; }
+.area-photo { width: min(250px, 44%); }
+@media (max-width: 900px) { .area-photo { position: absolute; left: 4px; right: 4px; bottom: 34px; top: auto; width: auto; display: flex; } .area-photo img { width: 40%; aspect-ratio: 4 / 3; } .area-photo div { padding: 8px 12px; align-self: center; } }

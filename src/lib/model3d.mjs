@@ -26,14 +26,13 @@ const pin = (n, x, y, z, area) =>
   `<button class="pin3d" type="button" data-pin="${area}" style="--x:${x}px;--y:${-y}px;--z:${z}px" aria-label="Ver área ${n}"><span>${n}</span></button>`;
 
 export const modelAreas = [
-  { id: 'terraza', n: 1, name: 'Azotea con terraza', icon: 'eye', text: 'Espacio en lo alto de las torres para reuniones y descanso.' },
-  { id: 'piscina', n: 2, name: 'Piscina', icon: 'activity', text: 'Control de uso, limpieza y mantenimiento del equipo.' },
-  { id: 'parrillas', n: 3, name: 'Parrillas', icon: 'users', text: 'Reservas ordenadas y cuidado de la zona de parrillas.' },
-  { id: 'patios', n: 4, name: 'Patios y jardines', icon: 'heart', text: 'Mantenimiento de las áreas verdes y espacios abiertos.' },
-  { id: 'juegos', n: 5, name: 'Área de juegos', icon: 'smile', text: 'Un espacio seguro para los niños del edificio.' },
-  { id: 'sum', n: 6, name: 'SUM', icon: 'users', text: 'Sala de uso múltiple: asambleas, reuniones y eventos.' },
-  { id: 'gimnasio', n: 7, name: 'Gimnasio', icon: 'bolt', text: 'Mantenimiento de equipos y control de horarios.' },
-  { id: 'sala-ninos', n: 8, name: 'Sala de niños', icon: 'smile', text: 'Ambiente interior para los más pequeños.' },
+  { id: 'terraza', n: 1, name: 'Azotea con terraza y parrillas', img: 'azotea.png', alt: 'Terraza en azotea con pérgola, mesa de comedor y zona de parrillas', text: 'Espacio en lo alto del edificio para reuniones, parrillas y descanso: reservas ordenadas y cuidado del área.' },
+  { id: 'piscina', n: 2, name: 'Piscina', img: 'piscina.webp', alt: 'Piscina con reposeras junto a una zona social', text: 'Control de uso, limpieza y mantenimiento del equipo.' },
+  { id: 'patios', n: 3, name: 'Patios y jardines', img: 'patios.png', alt: 'Patio interior de un edificio residencial con áreas verdes', text: 'Mantenimiento de las áreas verdes y los espacios abiertos.' },
+  { id: 'juegos', n: 4, name: 'Área de juegos', img: 'juegos.webp', alt: 'Área de juegos infantil al aire libre', text: 'Un espacio seguro para los niños del edificio.' },
+  { id: 'sum', n: 5, name: 'SUM', img: 'sum.png', alt: 'Sala de usos múltiples con pantalla y mesa de reuniones', text: 'Sala de uso múltiple: asambleas, reuniones y eventos.' },
+  { id: 'gimnasio', n: 6, name: 'Gimnasio', img: 'gimnasio.webp', alt: 'Gimnasio con caminadoras junto a una ventana', text: 'Mantenimiento de equipos y control de horarios.' },
+  { id: 'sala-ninos', n: 7, name: 'Sala de niños', img: 'sala-ninos.webp', alt: 'Sala de juegos para niños con mesa y estantes', text: 'Ambiente interior para los más pequeños.' },
 ];
 
 export function buildingModel() {
@@ -60,10 +59,9 @@ export function buildingModel() {
     box({ w: 6, h: 24, d: 6, x: 208, y: 326, z: -22, cls: 'post', area: 'terraza' }),
     // Cubierta del podio: terraza con áreas comunes
     box({ w: 160, h: 2, d: 90, x: -150, y: 61, z: 70, cls: 'pool', area: 'piscina' }),
-    box({ w: 18, h: 14, d: 14, x: 40, y: 68, z: 92, cls: 'grill', area: 'parrillas' }),
-    box({ w: 18, h: 14, d: 14, x: 75, y: 68, z: 92, cls: 'grill', area: 'parrillas' }),
-    box({ w: 18, h: 14, d: 14, x: 110, y: 68, z: 92, cls: 'grill', area: 'parrillas' }),
-    box({ w: 110, h: 2, d: 36, x: 75, y: 61, z: 92, cls: 'deck-wood', area: 'parrillas' }),
+    box({ w: 18, h: 12, d: 14, x: 145, y: 337, z: -30, cls: 'grill', area: 'terraza' }),
+    box({ w: 18, h: 12, d: 14, x: 170, y: 337, z: -30, cls: 'grill', area: 'terraza' }),
+    box({ w: 18, h: 12, d: 14, x: 195, y: 337, z: -30, cls: 'grill', area: 'terraza' }),
     box({ w: 120, h: 2, d: 120, x: 0, y: 61, z: -50, cls: 'garden', area: 'patios' }),
     box({ w: 14, h: 30, d: 14, x: -25, y: 76, z: -70, cls: 'tree', area: 'patios' }),
     box({ w: 14, h: 30, d: 14, x: 25, y: 76, z: -30, cls: 'tree', area: 'patios' }),
@@ -74,18 +72,16 @@ export function buildingModel() {
   ].join('');
 
   const pins = [
-    pin(1, -170, 372, -60, 'terraza'),
+    pin(1, 170, 375, -60, 'terraza'),
     pin(2, -150, 95, 70, 'piscina'),
-    pin(3, 75, 100, 92, 'parrillas'),
-    pin(4, 0, 112, -50, 'patios'),
-    pin(5, 200, 100, 85, 'juegos'),
-    pin(6, -170, 46, 100, 'sum'),
-    pin(7, 0, 46, 100, 'gimnasio'),
-    pin(8, 170, 46, 100, 'sala-ninos'),
+    pin(3, 0, 112, -50, 'patios'),
+    pin(4, 200, 100, 85, 'juegos'),
+    pin(5, -170, 46, 100, 'sum'),
+    pin(6, 0, 46, 100, 'gimnasio'),
+    pin(7, 170, 46, 100, 'sala-ninos'),
   ].join('');
-
   const list = modelAreas
-    .map((a) => `<li><button type="button" class="area-btn" data-area-btn="${a.id}"><b>${a.n}</b><span>${a.name}</span></button></li>`)
+    .map((a) => `<li><button type="button" class="area-btn" data-area-btn="${a.id}" data-name="${a.name}" data-text="${a.text}" data-img="/assets/img/areas/${a.img}" data-alt="${a.alt}"><b>${a.n}</b><span>${a.name}</span></button></li>`)
     .join('');
 
   return `<section class="model" data-model>
@@ -101,6 +97,7 @@ export function buildingModel() {
       </div>
       <div class="model-stage" data-stage>
         <div class="scene" data-scene>${parts}${pins}</div>
+        <aside class="area-photo" data-area-photo hidden aria-live="polite"><button type="button" class="area-photo-close" data-photo-close aria-label="Cerrar foto">×</button><img alt="" src="" loading="lazy"><div><strong></strong><small>Foto referencial</small></div></aside>
         <div class="stage-hint"><span></span>Arrastra para girar</div>
       </div>
     </div>

@@ -86,13 +86,8 @@
   document.querySelectorAll('[data-model]').forEach((sec) => {
     const scene = sec.querySelector('[data-scene]'), stage = sec.querySelector('[data-stage]');
     const info = sec.querySelector('[data-area-info]');
-    const names = {}; sec.querySelectorAll('[data-area-btn]').forEach((b) => { names[b.dataset.areaBtn] = b.textContent.replace(/^\d+/, ''); });
-    const text = {
-      terraza: 'Espacio en lo alto de las torres para reuniones y descanso.', piscina: 'Control de uso, limpieza y mantenimiento del equipo.',
-      parrillas: 'Reservas ordenadas y cuidado de la zona de parrillas.', patios: 'Mantenimiento de las áreas verdes y espacios abiertos.',
-      juegos: 'Un espacio seguro para los niños del edificio.', sum: 'Sala de uso múltiple: asambleas, reuniones y eventos.',
-      gimnasio: 'Mantenimiento de equipos y control de horarios.', 'sala-ninos': 'Ambiente interior para los más pequeños.',
-    };
+    const photo = sec.querySelector('[data-area-photo]');
+    const btns = {}; sec.querySelectorAll('[data-area-btn]').forEach((b) => { btns[b.dataset.areaBtn] = b.dataset; });
     const interior = ['sum', 'gimnasio', 'sala-ninos'];
     let drag = 0, p = 0, focus = null, auto = 0, down = null;
     const render = () => {
@@ -122,9 +117,12 @@
       scene.querySelectorAll('.bx').forEach((b) => b.classList.toggle('is-hot', Boolean(focus) && b.dataset.area === focus));
       sec.querySelectorAll('[data-area-btn]').forEach((b) => b.classList.toggle('is-on', b.dataset.areaBtn === focus));
       scene.querySelectorAll('[data-pin]').forEach((b) => b.classList.toggle('is-on', b.dataset.pin === focus));
-      info.innerHTML = focus ? '<strong>' + names[focus].trim() + '</strong><span>' + text[focus] + '</span>' : '<strong>Toca un área</strong><span>Descubre qué espacios acompañamos en la gestión diaria.</span>';
+      info.innerHTML = focus ? '<strong>' + btns[focus].name + '</strong><span>' + btns[focus].text + '</span>' : '<strong>Toca un área</strong><span>Descubre qué espacios acompañamos en la gestión diaria.</span>';
+      if (focus) { const im = photo.querySelector('img'); im.src = btns[focus].img; im.alt = btns[focus].alt; photo.querySelector('strong').textContent = btns[focus].name; photo.hidden = false; requestAnimationFrame(() => photo.classList.add('is-open')); }
+      else { photo.classList.remove('is-open'); photo.hidden = true; }
       render();
     };
+    photo.querySelector('[data-photo-close]').addEventListener('click', () => focus && setFocus(focus));
     sec.querySelectorAll('[data-area-btn]').forEach((b) => b.addEventListener('click', () => setFocus(b.dataset.areaBtn)));
     scene.querySelectorAll('[data-pin]').forEach((b) => b.addEventListener('click', () => setFocus(b.dataset.pin)));
   });
