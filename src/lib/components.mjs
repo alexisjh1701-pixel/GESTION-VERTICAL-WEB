@@ -269,6 +269,7 @@ export function planPicker() {
     <div class="picker-value"><output data-pick-out>40</output><span>departamentos</span></div>
     <input id="pick-range" type="range" min="10" max="200" step="5" value="40">
     <p class="picker-note">Orientativo: la modalidad final se define junto a tu junta.</p></div>
+  <div class="picker-bar" aria-hidden="true">${services.map((s) => `<span data-plan="${s.name}">${s.name}</span>`).join('')}</div>
   <div class="picker-plans">${plans}</div>
   <a class="btn btn--primary" data-pick-cta href="#" target="_blank" rel="noopener">${whatsappIcon} Consultar esta modalidad</a>
 </div>`;
